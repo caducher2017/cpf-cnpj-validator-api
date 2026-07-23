@@ -1,0 +1,258 @@
+{
+  "name": "CPF/CNPJ Validator API",
+  "short_description": "Valide e gere CPF e CNPJ brasileiros com alta precisão. Ideal para sistemas de cadastro, fintechs e e-commerce.",
+  "long_description": "API simples e confiável para validar CPF (11 dígitos) e CNPJ (14 dígitos) brasileiros. Verifica dígitos verificadores, formata automaticamente e também gera documentos válidos para testes. Usada por sistemas de cadastro, plataformas de pagamento, fintechs e qualquer aplicação que precise confirmar a autenticidade de documentos fiscais brasileiros.",
+  "category": "Developer Tools",
+  "account": {
+    "type": "personal",
+    "username": "SEU-USERNAME",
+    "team_name": null
+  },
+  "tags": ["cpf", "cnpj", "brazil", "document-validation", "portuguese"],
+  "base_url": "https://SEU-APP.onrender.com",
+  "backend_repo": "https://github.com/SEU-USUARIO/cpf-cnpj-validator-api",
+  "hosting_provider": "Render",
+  "pricing": [
+    {
+      "plan": "Basic",
+      "price_usd_per_month": 0,
+      "requests_per_month": 100,
+      "rate_limit_per_minute": 5,
+      "features": ["Todos os endpoints", "Respostas JSON"]
+    },
+    {
+      "plan": "Pro",
+      "price_usd_per_month": 9.99,
+      "requests_per_month": 10000,
+      "rate_limit_per_minute": 60,
+      "features": ["Todos os endpoints", "JSON responses", "Suporte prioritário"],
+      "overage_per_1000_requests": 1.00
+    },
+    {
+      "plan": "Ultra",
+      "price_usd_per_month": 29.99,
+      "requests_per_month": 100000,
+      "rate_limit_per_minute": 300,
+      "features": ["Todos os endpoints", "JSON responses", "Suporte prioritário"],
+      "overage_per_1000_requests": 0.50
+    },
+    {
+      "plan": "Mega",
+      "price_usd_per_month": 99.99,
+      "requests_per_month": -1,
+      "rate_limit_per_minute": 1000,
+      "features": ["Requisições ilimitadas", "Todos os endpoints", "Suporte empresarial"],
+      "overage_per_1000_requests": null
+    }
+  ],
+  "openapi": {
+    "openapi": "3.0.3",
+    "info": {
+      "title": "CPF/CNPJ Validator API",
+      "description": "Valide e gere CPF e CNPJ brasileiros com alta precisão.",
+      "version": "1.0.0",
+      "contact": {
+        "name": "SEU-NOME",
+        "url": "https://rapidapi.com/SEU-USERNAME"
+      }
+    },
+    "servers": [
+      {
+        "url": "https://SEU-APP.onrender.com",
+        "description": "Production"
+      }
+    ],
+    "security": [{ "RapidAPIKey": [] }],
+    "paths": {
+      "/health": {
+        "get": {
+          "summary": "Health check",
+          "operationId": "health",
+          "responses": {
+            "200": {
+              "description": "Server is healthy",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "type": "string", "example": "ok" },
+                      "version": { "type": "string", "example": "1.0.0" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/cpf/{document}": {
+        "get": {
+          "summary": "Validar CPF",
+          "description": "Valida um CPF de 11 dígitos. Retorna se é válido e o formato mascarado.",
+          "operationId": "validarCPF",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "required": true,
+              "description": "CPF com ou sem formatação (11 dígitos)",
+              "schema": { "type": "string", "example": "52998224725" }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Resultado da validação",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "type": "string", "example": "success" },
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "document": { "type": "string", "example": "52998224725" },
+                          "formatted": { "type": "string", "example": "529.982.247-25" },
+                          "type": { "type": "string", "example": "CPF" },
+                          "valid": { "type": "boolean", "example": true },
+                          "message": { "type": "string", "example": "CPF válido" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/cnpj/{document}": {
+        "get": {
+          "summary": "Validar CNPJ",
+          "description": "Valida um CNPJ de 14 dígitos. Retorna se é válido e o formato mascarado.",
+          "operationId": "validarCNPJ",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "required": true,
+              "description": "CNPJ com ou sem formatação (14 dígitos)",
+              "schema": { "type": "string", "example": "11444776000161" }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Resultado da validação",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "type": "string", "example": "success" },
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "document": { "type": "string", "example": "11444776000161" },
+                          "formatted": { "type": "string", "example": "11.444.776/0001-61" },
+                          "type": { "type": "string", "example": "CNPJ" },
+                          "valid": { "type": "boolean", "example": true },
+                          "message": { "type": "string", "example": "CNPJ válido" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/validate": {
+        "post": {
+          "summary": "Validar documento (auto-detecta CPF ou CNPJ)",
+          "description": "Detecta automaticamente se é CPF (11 dígitos) ou CNPJ (14 dígitos) e valida.",
+          "operationId": "validarDocumento",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "document": { "type": "string", "example": "529.982.247-25" }
+                  },
+                  "required": ["document"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": { "description": "Resultado da validação" },
+            "400": { "description": "Documento não fornecido" }
+          }
+        }
+      },
+      "/generate": {
+        "post": {
+          "summary": "Gerar CPF ou CNPJ válido",
+          "description": "Gera um CPF ou CNPJ aleatório e válido para testes.",
+          "operationId": "gerarDocumento",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": { "type": "string", "example": "CPF", "description": "CPF ou CNPJ" },
+                    "masked": { "type": "boolean", "example": true, "description": "Retornar formatado" }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": { "description": "Documento gerado" }
+          }
+        }
+      },
+      "/batch": {
+        "post": {
+          "summary": "Validar múltiplos documentos",
+          "description": "Valida vários CPFs e CNPJs de uma vez.",
+          "operationId": "validarLote",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "documents": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "example": ["52998224725", "11444776000161"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": { "description": "Resultados da validação em lote" }
+          }
+        }
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "RapidAPIKey": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "X-RapidAPI-Key"
+        }
+      }
+    }
+  }
+}
